@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMEHELP | Gaming Support</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🎮 GAMEHELP</div>
+
+  <nav>
+    <a href="#home">Start</a>
+    <a href="#games">Spiele</a>
+    <a href="#guides">Guides</a>
+    <a href="#fragen">Fragen</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- STARTSEITE -->
+
+<section class="hero" id="home">
+  <div class="tag">YOUR ULTIMATE GAMING SUPPORT</div>
+
+  <h1>Dein Spiel.<br>
+  <span>Unsere Hilfe.</span></h1>
+
+  <p>
+    Egal welches Spiel du spielst:
+    Finde Tipps, Strategien, Lösungen und
+    Antworten auf deine Gaming-Fragen.
+  </p>
+
+  <div class="search">
+    <input id="searchInput"
+      type="search"
+      placeholder="Suche ein Spiel...">
+
+    <button onclick="searchGames()">Suchen</button>
+  </div>
+</section>
+
+<!-- SPIELE -->
+
+<section class="container" id="games">
+
+  <div class="section-head">
+    <h2>🔥 Beliebte Spiele</h2>
+    <p>Wähle ein Spiel und entdecke die verfügbaren Informationen.</p>
+  </div>
+
+  <div class="games" id="gameList">
+
+    <article class="game" data-name="minecraft">
+      <div class="game-image">⛏️</div>
+      <div class="game-content">
+        <h3>Minecraft</h3>
+        <p>Crafting, Survival, Redstone und Bauideen.</p>
+        <button class="small-btn" onclick="openGame('Minecraft')">Hilfe ansehen</button>
+      </div>
+    </article>
+
+    <article class="game" data-name="fortnite">
+      <div class="game-image">🔫</div>
+      <div class="game-content">
+        <h3>Fortnite</h3>
+        <p>Strategien, Einstellungen und Spieltipps.</p>
+        <button class="small-btn" onclick="openGame('Fortnite')">Hilfe ansehen</button>
+      </div>
+    </article>
+
+    <article class="game" data-name="gta 5">
+      <div class="game-image">🚗</div>
+      <div class="game-content">
+        <h3>GTA 5</h3>
+        <p>Missionen, Fahrzeuge und Spielwelt.</p>
+        <button class="small-btn" onclick="openGame('GTA 5')">Hilfe ansehen</button>
+      </div>
+    </article>
+
+    <article class="game" data-name="roblox">
+      <div class="game-image">🧱</div>
+      <div class="game-content">
+        <h3>Roblox</h3>
+        <p>Spielmodi, Tipps und Entwicklung.</p>
+        <button class="small-btn" onclick="openGame('Roblox')">Hilfe ansehen</button>
+      </div>
+    </article>
+
+    <article class="game" data-name="valorant">
+      <div class="game-image">🎯</div>
+      <div class="game-content">
+        <h3>Valorant</h3>
+        <p>Agenten, Taktiken und Einstellungen.</p>
+        <button class="small-btn" onclick="openGame('Valorant')">Hilfe ansehen</button>
+      </div>
+    </article>
+
+    <article class="game" data-name="rocket league">
+      <div class="game-image">⚽</div>
+      <div class="game-content">
+        <h3>Rocket League</h3>
+        <p>Mechaniken, Training und Strategien.</p>
+        <button class="small-btn" onclick="openGame('Rocket League')">Hilfe ansehen</button>
+      </div>
+    </article>
+
+  </div>
+
+  <p id="noResults" class="hidden"
+    style="margin-top:20px;color:#fca5a5">
+    Keine passenden Spiele gefunden.
+  </p>
+
+</section>
+
+<!-- GUIDES -->
+
+<section class="container" id="guides">
+
+  <div class="section-head">
+    <h2>📚 Gaming-Hilfe</h2>
+    <p>Finde Unterstützung für deine nächsten Gaming-Abenteuer.</p>
+  </div>
+
+  <div class="guides">
+
+    <div class="guide">
+      <div class="icon">⚔️</div>
+      <h3>Strategien</h3>
+      <p>Entdecke Taktiken und Tipps für schwierige Spielsituationen.</p>
+    </div>
+
+    <div class="guide">
+      <div class="icon">🏆</div>
+      <h3>Missionen</h3>
+      <p>Finde Hilfestellungen für Quests, Aufgaben und Herausforderungen.</p>
+    </div>
+
+    <div class="guide">
+      <div class="icon">🛠️</div>
+      <h3>Builds & Einstellungen</h3>
+      <p>Informiere dich über Ausrüstung, Fähigkeiten und Einstellungen.</p>
+    </div>
+
+    <div class="guide">
+      <div class="icon">💡</div>
+      <h3>Anfänger-Tipps</h3>
+      <p>Lerne die Grundlagen neuer Spiele und verbessere dein Wissen.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FRAGEN -->
+
+<section class="container" id="fragen">
+
+  <div class="ask-box">
+    <h2>💬 Stelle deine Gaming-Frage</h2>
+
+    <p>
+      Welches Problem hast du in deinem Spiel?
+      Beschreibe es hier.
+    </p>
+
+    <form id="questionForm">
+
+      <input id="playerGame"
+        placeholder="Welches Spiel? (z.B. Minecraft)"
+        required>
+
+      <input id="playerTitle"
+        placeholder="Titel deiner Frage"
+        required>
+
+      <textarea id="playerQuestion"
+        placeholder="Beschreibe dein Problem..."
+        required></textarea>
+
+      <button type="submit">Frage speichern</button>
+
+    </form>
+  </div>
+
+  <div style="margin-top:35px">
+    <h2 style="margin-bottom:20px">🗨️ Deine Fragen</h2>
+    <p class="note">Deine Fragen werden nur in diesem Browser gespeichert. Andere können sie nicht sehen.</p>
+    <div id="questionList"></div>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <div class="logo">🎮 GAMEHELP</div>
+  <p style="margin-top:12px">
+    Deine Gaming-Hilfe an einem Ort.
+  </p>
+  <p style="margin-top:15px;font-size:12px">
+    © 2026 GAMEHELP. Ein unabhängiges Community-Projekt.
+  </p>
+</footer>
+
+<script>
+
+// SPIELE SUCHEN
+
+function searchGames() {
+  const value = document.getElementById("searchInput")
+    .value.toLowerCase().replace(/\s+/g, "");
+
+  const games = document.querySelectorAll(".game");
+  let found = 0;
+
+  games.forEach(game => {
+    const matches = game.dataset.name.replace(/\s+/g, "").includes(value);
+    game.classList.toggle("hidden", !matches);
+    if(matches) found++;
+  });
+
+  document.getElementById("noResults")
+    .classList.toggle("hidden", found !== 0);
+
+  document.getElementById("games")
+    .scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("searchInput")
+  .addEventListener("keydown", function(event) {
+    if(event.key === "Enter") searchGames();
+  });
+
+// SPIEL ÖFFNEN
+
+function openGame(name) {
+  const params = new URLSearchParams({game:name});
+  window.location.href = "game.html?" + params.toString();
+}
+
+// FRAGEN SPEICHERN
+
+const STORAGE_KEY = "gamehelpQuestions";
+
+function loadQuestions() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return Array.isArray(data) ? data : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function showQuestion(entry) {
+  const card = document.createElement("div");
+  card.className = "question";
+
+  const heading = document.createElement("strong");
+  heading.textContent = entry.game + " – " + entry.title;
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = entry.question;
+
+  card.append(heading, paragraph);
+  document.getElementById("questionList").prepend(card);
+}
+
+const questions = loadQuestions();
+questions.forEach(showQuestion);
+
+document.getElementById("questionForm")
+  .addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const entry = {
+      game: document.getElementById("playerGame").value.trim(),
+      title: document.getElementById("playerTitle").value.trim(),
+      question: document.getElementById("playerQuestion").value.trim()
+    };
+
+    if(!entry.game || !entry.title || !entry.question) return;
+
+    questions.push(entry);
+    showQuestion(entry);
+    this.reset();
+
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(questions));
+    } catch (error) {
+      alert("Die Frage konnte in diesem Browser nicht gespeichert werden.");
+    }
+  });
+
+</script>
+
+</body>
+</html>
