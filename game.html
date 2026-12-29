@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMEHELP | Spielhilfe</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🎮 GAMEHELP</div>
+
+  <nav>
+    <a href="index.html#home">Start</a>
+    <a href="index.html#games">Spiele</a>
+    <a href="index.html#guides">Guides</a>
+    <a href="index.html#fragen">Fragen</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <a class="back" href="index.html#games">← Zurück zu den Spielen</a>
+
+  <div class="section-head">
+    <h2 id="gameTitle">Spiel nicht gefunden</h2>
+    <p id="gameInfo">Wähle ein Spiel auf der Startseite aus.</p>
+  </div>
+
+  <ul class="tips" id="tipList"></ul>
+
+</main>
+
+<footer>
+  <div class="logo">🎮 GAMEHELP</div>
+  <p style="margin-top:12px">
+    Deine Gaming-Hilfe an einem Ort.
+  </p>
+  <p style="margin-top:15px;font-size:12px">
+    © 2026 GAMEHELP. Ein unabhängiges Community-Projekt.
+  </p>
+</footer>
+
+<script>
+
+const GAMES = {
+  "Minecraft": {
+    "icon": "⛏️",
+    "tips": [
+      "Sammle am ersten Tag Holz und baue Werkbank und Spitzhacke.",
+      "Baue vor der ersten Nacht einen Unterschlupf und stelle Fackeln auf.",
+      "Mit drei Wolle und drei Brettern bekommst du ein Bett und überspringst die Nacht.",
+      "Grabe nie senkrecht nach unten."
+    ]
+  },
+  "Fortnite": {
+    "icon": "🔫",
+    "tips": [
+      "Lande am Anfang an ruhigeren Orten.",
+      "Behalte den Sturm im Blick und laufe früh los.",
+      "Nimm Waffen für verschiedene Entfernungen mit und dazu Heilung.",
+      "Probiere Empfindlichkeit und Tastenbelegung im Kreativmodus aus."
+    ]
+  },
+  "GTA 5": {
+    "icon": "🚗",
+    "tips": [
+      "Speichere regelmäßig.",
+      "Nutze im Kampf Deckung.",
+      "Kaufe Schutzwesten, bevor du schwere Missionen startest.",
+      "Informiere dich vor den Börsen-Missionen, denn der richtige Zeitpunkt zum Investieren bringt viel Geld."
+    ]
+  },
+  "Roblox": {
+    "icon": "🧱",
+    "tips": [
+      "Aktiviere die Zwei-Schritt-Verifizierung für dein Konto.",
+      "Gib niemandem dein Passwort, auch nicht für versprochene Robux.",
+      "Lies bei jedem Spiel die Beschreibung, denn die Regeln sind überall anders.",
+      "Eigene Spiele baust du mit Roblox Studio und der Sprache Luau."
+    ]
+  },
+  "Valorant": {
+    "icon": "🎯",
+    "tips": [
+      "Halte das Fadenkreuz auf Kopfhöhe.",
+      "Bleib beim Schießen stehen.",
+      "Sprich dich mit dem Team ab und melde, wo du Gegner siehst.",
+      "Lerne zuerst wenige Agenten und Karten richtig gut."
+    ]
+  },
+  "Rocket League": {
+    "icon": "⚽",
+    "tips": [
+      "Sammle die kleinen Boost-Felder auf deinem Weg ein.",
+      "Fahr nicht gleichzeitig mit deinen Mitspielern zum Ball.",
+      "Kehre nach einem Angriff zügig zur Verteidigung zurück.",
+      "Übe Schüsse und Luftbälle im Trainingsmodus."
+    ]
+  }
+};
+
+const name = new URLSearchParams(window.location.search).get("game");
+
+if (Object.prototype.hasOwnProperty.call(GAMES, name)) {
+  document.title = name + " | GAMEHELP";
+  document.getElementById("gameTitle").textContent = GAMES[name].icon + " " + name;
+  document.getElementById("gameInfo").textContent = "Tipps für den Einstieg";
+
+  GAMES[name].tips.forEach(tip => {
+    const item = document.createElement("li");
+    item.textContent = tip;
+    document.getElementById("tipList").append(item);
+  });
+}
+
+</script>
+
+</body>
+</html>
