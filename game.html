@@ -53,11 +53,9 @@ const game = GAMES.find(entry => entry.name === name);
 if (game) {
   document.title = game.name + " | GAMEHELP";
   document.getElementById("gameTitle").textContent = game.icon + " " + game.name;
-  document.getElementById("gameInfo").textContent = game.tips
-    ? "Tipps für den Einstieg"
-    : "Allgemeine Tipps für das Genre " + game.genre;
+  document.getElementById("gameInfo").textContent = "Tipps zu " + game.name;
 
-  (game.tips || GENRE_TIPS[game.genre]).forEach(tip => {
+  game.tips.forEach(tip => {
     const item = document.createElement("li");
     item.textContent = tip;
     document.getElementById("tipList").append(item);
