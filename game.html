@@ -44,73 +44,20 @@
   </p>
 </footer>
 
+<script src="games.js"></script>
 <script>
 
-const GAMES = {
-  "Minecraft": {
-    "icon": "⛏️",
-    "tips": [
-      "Sammle am ersten Tag Holz und baue Werkbank und Spitzhacke.",
-      "Baue vor der ersten Nacht einen Unterschlupf und stelle Fackeln auf.",
-      "Mit drei Wolle und drei Brettern bekommst du ein Bett und überspringst die Nacht.",
-      "Grabe nie senkrecht nach unten."
-    ]
-  },
-  "Fortnite": {
-    "icon": "🔫",
-    "tips": [
-      "Lande am Anfang an ruhigeren Orten.",
-      "Behalte den Sturm im Blick und laufe früh los.",
-      "Nimm Waffen für verschiedene Entfernungen mit und dazu Heilung.",
-      "Probiere Empfindlichkeit und Tastenbelegung im Kreativmodus aus."
-    ]
-  },
-  "GTA 5": {
-    "icon": "🚗",
-    "tips": [
-      "Speichere regelmäßig.",
-      "Nutze im Kampf Deckung.",
-      "Kaufe Schutzwesten, bevor du schwere Missionen startest.",
-      "Informiere dich vor den Börsen-Missionen, denn der richtige Zeitpunkt zum Investieren bringt viel Geld."
-    ]
-  },
-  "Roblox": {
-    "icon": "🧱",
-    "tips": [
-      "Aktiviere die Zwei-Schritt-Verifizierung für dein Konto.",
-      "Gib niemandem dein Passwort, auch nicht für versprochene Robux.",
-      "Lies bei jedem Spiel die Beschreibung, denn die Regeln sind überall anders.",
-      "Eigene Spiele baust du mit Roblox Studio und der Sprache Luau."
-    ]
-  },
-  "Valorant": {
-    "icon": "🎯",
-    "tips": [
-      "Halte das Fadenkreuz auf Kopfhöhe.",
-      "Bleib beim Schießen stehen.",
-      "Sprich dich mit dem Team ab und melde, wo du Gegner siehst.",
-      "Lerne zuerst wenige Agenten und Karten richtig gut."
-    ]
-  },
-  "Rocket League": {
-    "icon": "⚽",
-    "tips": [
-      "Sammle die kleinen Boost-Felder auf deinem Weg ein.",
-      "Fahr nicht gleichzeitig mit deinen Mitspielern zum Ball.",
-      "Kehre nach einem Angriff zügig zur Verteidigung zurück.",
-      "Übe Schüsse und Luftbälle im Trainingsmodus."
-    ]
-  }
-};
-
 const name = new URLSearchParams(window.location.search).get("game");
+const game = GAMES.find(entry => entry.name === name);
 
-if (Object.prototype.hasOwnProperty.call(GAMES, name)) {
-  document.title = name + " | GAMEHELP";
-  document.getElementById("gameTitle").textContent = GAMES[name].icon + " " + name;
-  document.getElementById("gameInfo").textContent = "Tipps für den Einstieg";
+if (game) {
+  document.title = game.name + " | GAMEHELP";
+  document.getElementById("gameTitle").textContent = game.icon + " " + game.name;
+  document.getElementById("gameInfo").textContent = game.tips
+    ? "Tipps für den Einstieg"
+    : "Allgemeine Tipps für das Genre " + game.genre;
 
-  GAMES[name].tips.forEach(tip => {
+  (game.tips || GENRE_TIPS[game.genre]).forEach(tip => {
     const item = document.createElement("li");
     item.textContent = tip;
     document.getElementById("tipList").append(item);

@@ -51,70 +51,16 @@
 <section class="container" id="games">
 
   <div class="section-head">
-    <h2>🔥 Beliebte Spiele</h2>
+    <h2>🔥 Alle Spiele</h2>
     <p>Wähle ein Spiel und entdecke die verfügbaren Informationen.</p>
   </div>
 
-  <div class="games" id="gameList">
+  <div class="games" id="gameList"></div>
 
-    <article class="game" data-name="minecraft">
-      <div class="game-image">⛏️</div>
-      <div class="game-content">
-        <h3>Minecraft</h3>
-        <p>Crafting, Survival, Redstone und Bauideen.</p>
-        <button class="small-btn" onclick="openGame('Minecraft')">Hilfe ansehen</button>
-      </div>
-    </article>
-
-    <article class="game" data-name="fortnite">
-      <div class="game-image">🔫</div>
-      <div class="game-content">
-        <h3>Fortnite</h3>
-        <p>Strategien, Einstellungen und Spieltipps.</p>
-        <button class="small-btn" onclick="openGame('Fortnite')">Hilfe ansehen</button>
-      </div>
-    </article>
-
-    <article class="game" data-name="gta 5">
-      <div class="game-image">🚗</div>
-      <div class="game-content">
-        <h3>GTA 5</h3>
-        <p>Missionen, Fahrzeuge und Spielwelt.</p>
-        <button class="small-btn" onclick="openGame('GTA 5')">Hilfe ansehen</button>
-      </div>
-    </article>
-
-    <article class="game" data-name="roblox">
-      <div class="game-image">🧱</div>
-      <div class="game-content">
-        <h3>Roblox</h3>
-        <p>Spielmodi, Tipps und Entwicklung.</p>
-        <button class="small-btn" onclick="openGame('Roblox')">Hilfe ansehen</button>
-      </div>
-    </article>
-
-    <article class="game" data-name="valorant">
-      <div class="game-image">🎯</div>
-      <div class="game-content">
-        <h3>Valorant</h3>
-        <p>Agenten, Taktiken und Einstellungen.</p>
-        <button class="small-btn" onclick="openGame('Valorant')">Hilfe ansehen</button>
-      </div>
-    </article>
-
-    <article class="game" data-name="rocket league">
-      <div class="game-image">⚽</div>
-      <div class="game-content">
-        <h3>Rocket League</h3>
-        <p>Mechaniken, Training und Strategien.</p>
-        <button class="small-btn" onclick="openGame('Rocket League')">Hilfe ansehen</button>
-      </div>
-    </article>
-
-  </div>
+  <button id="moreBtn" class="small-btn more" type="button">Alle Spiele anzeigen</button>
 
   <p id="noResults" class="hidden"
-    style="margin-top:20px;color:#fca5a5">
+    style="margin-top:20px;color:#fdba74">
     Keine passenden Spiele gefunden.
   </p>
 
@@ -209,41 +155,83 @@
   </p>
 </footer>
 
+<script src="games.js"></script>
 <script>
 
-// SPIELE SUCHEN
+// SPIELE ANZEIGEN UND SUCHEN
+
+const START_COUNT = 24;
+let showAll = false;
+
+function normalize(text) {
+  return text.toLowerCase().replace(/[^a-z0-9äöüß]/g, "");
+}
+
+function createCard(game) {
+  const card = document.createElement("article");
+  card.className = "game";
+
+  const image = document.createElement("div");
+  image.className = "game-image";
+  image.textContent = game.icon;
+
+  const content = document.createElement("div");
+  content.className = "game-content";
+
+  const title = document.createElement("h3");
+  title.textContent = game.name;
+
+  const genre = document.createElement("p");
+  genre.textContent = game.genre;
+
+  const link = document.createElement("a");
+  link.className = "small-btn";
+  link.textContent = "Hilfe ansehen";
+  link.href = "game.html?" + new URLSearchParams({game: game.name});
+
+  content.append(title, genre, link);
+  card.append(image, content);
+  return card;
+}
+
+function renderGames() {
+  const value = normalize(document.getElementById("searchInput").value);
+  const matches = GAMES.filter(game =>
+    [game.name, game.genre, game.alias || ""]
+      .some(text => normalize(text).includes(value)));
+  const visible = value || showAll ? matches : matches.slice(0, START_COUNT);
+
+  document.getElementById("gameList").replaceChildren(...visible.map(createCard));
+  document.getElementById("noResults")
+    .classList.toggle("hidden", matches.length !== 0);
+
+  const more = document.getElementById("moreBtn");
+  more.classList.toggle("hidden", value !== "");
+  more.textContent = showAll
+    ? "Weniger anzeigen"
+    : "Alle " + GAMES.length + " Spiele anzeigen";
+}
 
 function searchGames() {
-  const value = document.getElementById("searchInput")
-    .value.toLowerCase().replace(/\s+/g, "");
-
-  const games = document.querySelectorAll(".game");
-  let found = 0;
-
-  games.forEach(game => {
-    const matches = game.dataset.name.replace(/\s+/g, "").includes(value);
-    game.classList.toggle("hidden", !matches);
-    if(matches) found++;
-  });
-
-  document.getElementById("noResults")
-    .classList.toggle("hidden", found !== 0);
-
-  document.getElementById("games")
-    .scrollIntoView({behavior:"smooth"});
+  renderGames();
+  document.getElementById("games").scrollIntoView({behavior:"smooth"});
 }
+
+document.getElementById("searchInput")
+  .addEventListener("input", renderGames);
 
 document.getElementById("searchInput")
   .addEventListener("keydown", function(event) {
     if(event.key === "Enter") searchGames();
   });
 
-// SPIEL ÖFFNEN
+document.getElementById("moreBtn")
+  .addEventListener("click", function() {
+    showAll = !showAll;
+    renderGames();
+  });
 
-function openGame(name) {
-  const params = new URLSearchParams({game:name});
-  window.location.href = "game.html?" + params.toString();
-}
+renderGames();
 
 // FRAGEN SPEICHERN
 
