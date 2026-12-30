@@ -32,6 +32,26 @@
 
   <ul class="tips" id="tipList"></ul>
 
+  <section class="ask-box problem hidden" id="problemBox">
+    <h2>🛟 Wobei hast du ein Problem?</h2>
+    <p>Tippe ein Thema an oder beschreibe dein Problem.</p>
+
+    <div class="chips" id="chips"></div>
+
+    <form id="problemForm">
+      <input id="problemInput" type="search"
+        placeholder="z.B. Boss, Geld, Ruckeln" required>
+      <button type="submit">Hilfe finden</button>
+    </form>
+
+    <div id="answer" class="hidden" aria-live="polite">
+      <ul class="tips" id="answerList"></ul>
+      <p>Für eine genaue Lösung:</p>
+      <a class="small-btn" id="webLink" target="_blank" rel="noopener">Im Web suchen</a>
+      <a class="small-btn" id="videoLink" target="_blank" rel="noopener">Videos auf YouTube</a>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -45,6 +65,7 @@
 </footer>
 
 <script src="games.js"></script>
+<script src="problems.js"></script>
 <script>
 
 const name = new URLSearchParams(window.location.search).get("game");
@@ -60,6 +81,8 @@ if (game) {
     item.textContent = tip;
     document.getElementById("tipList").append(item);
   });
+
+  setupProblemHelp(game);
 }
 
 </script>
